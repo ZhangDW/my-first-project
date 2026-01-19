@@ -25,4 +25,4 @@ jobs:
       # --max-line-length=127: 设置一行最长允许127个字符
       # --statistics: 统计错误数量
       - name: 运行代码检查
-        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        run: flake8 . --count --show-source --statistics
