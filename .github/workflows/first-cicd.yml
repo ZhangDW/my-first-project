@@ -1,0 +1,28 @@
+name: 代码质量检查 (Lint)
+
+on: [push] # 每次 push 都触发
+
+jobs:
+  check-code:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 把代码拉下来
+      - uses: actions/checkout@v4
+
+      # 2. 装一个 Python 环境
+      - name: 设置 Python 3.9
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+
+      # 3. 安装找茬工具 (flake8)
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+
+      # 4. 开始找茬
+      # --max-line-length=127: 设置一行最长允许127个字符
+      # --statistics: 统计错误数量
+      - name: 运行代码检查
+        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
